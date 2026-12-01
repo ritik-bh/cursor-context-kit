@@ -8,7 +8,7 @@ customer or personal data.
 ```sh
 python3.12 -m venv .venv
 .venv/bin/pip install --require-hashes -r requirements.lock
-.venv/bin/pip install --no-deps -e . "pytest>=8" "pyyaml==6.0.3"
+.venv/bin/pip install -e ".[dev]"
 ```
 
 Fetch the embedding model once for tests that need it:

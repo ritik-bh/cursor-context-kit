@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pyyaml==6.0.3"]
+dev = ["pytest>=8", "pyyaml==6.0.4"]
 
 [project.scripts]
 ctx = "cursor_context_kit.cli:main"
