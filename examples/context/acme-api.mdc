@@ -1,0 +1,42 @@
+---
+description: "Playbook for the acme-api service: payments retries, deploys to staging, rate limits, migrations, and webhook signing. Use when changing or deploying acme-api."
+repo: acme-api
+alwaysApply: false
+---
+
+# acme-api playbook
+
+Example playbook. Replace the content with your own team's rules.
+
+## Payments retry policy
+
+- Retry card-processor timeouts up to three times with exponential backoff, starting at 200 ms.
+- Never retry a declined charge. Return the decline code to the caller unchanged.
+- Every retry reuses the same idempotency key, so a late success cannot charge twice.
+- Log the attempt number and the processor request id. Do not log card data.
+
+## Deploying to staging
+
+- Merge to `main` deploys to staging automatically through the pipeline.
+- Smoke tests run against staging after each deploy. A failed smoke test blocks promotion.
+- To roll back, redeploy the previous image tag from the pipeline history. Do not edit the database by hand.
+
+## Staging deploys, revised 2026-03-02
+
+- Staging now promotes only after the contract tests pass against the mock processor.
+- The manual approval step is removed for changes that touch no migration.
+
+## Rate limits and quotas
+
+- Default quota is 600 requests per minute per API key. Partners can request a higher tier.
+- Return HTTP 429 with a `Retry-After` header. Never silently drop a request.
+
+## Database migrations
+
+- Migrations must be backward compatible for one release. Add the column first, deploy, then remove the old one.
+- Never rename a column in a single migration.
+
+## Webhook signing
+
+- Sign each webhook body with HMAC-SHA256 using the endpoint secret.
+- Send the signature in the `X-Signature` header. Receivers must compare in constant time.

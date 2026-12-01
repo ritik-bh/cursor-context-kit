@@ -1,0 +1,25 @@
+---
+description: "Playbook for the acme-auth identity service: token lifetimes, adding OAuth scopes, and session revocation. Use when changing login, tokens, or scopes."
+repo: acme-auth
+alwaysApply: false
+---
+
+# acme-auth playbook
+
+Example playbook. Replace the content with your own team's rules.
+
+## Token lifetimes
+
+- Access tokens live 15 minutes. Refresh tokens live 14 days and rotate on every use.
+- Do not lengthen a lifetime without a security review.
+
+## Adding an OAuth scope
+
+- Declare the scope in the scope registry before any client requests it.
+- A new scope starts in the `preview` state and is granted only to named clients.
+- Promote the scope to `general` after one release with no incidents.
+
+## Session revocation
+
+- Revoking a user revokes all refresh tokens for that user within 60 seconds.
+- Revocation events are published to the audit stream. Consumers must not cache sessions for longer than that.

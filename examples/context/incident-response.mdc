@@ -1,0 +1,24 @@
+---
+description: "Shared incident response rules: paging the on-call engineer, severity levels, and the post-incident review. Use when handling a production incident or an alert."
+alwaysApply: false
+---
+
+# Incident response
+
+Example playbook shared by every repository. Replace the content with your own team's rules.
+
+## Paging the on-call engineer
+
+- Page only for customer-visible impact or data loss. Use the ticket queue for everything else.
+- Acknowledge a page within five minutes. If no one acknowledges, the page escalates to the secondary.
+
+## Severity levels
+
+- SEV1: customers cannot pay or sign in. Start a bridge call within 10 minutes.
+- SEV2: a feature is degraded for a large group of customers.
+- SEV3: a problem with no customer impact yet.
+
+## Post-incident review
+
+- Write the review within five working days for SEV1 and SEV2.
+- Use blameless language. Name the contributing factors and the follow-up actions with owners.

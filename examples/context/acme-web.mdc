@@ -1,0 +1,31 @@
+---
+description: "Playbook for the acme-web front end: feature flags, design tokens and theming, checkout performance budget, and browser support. Use when changing acme-web UI or flags."
+repo: acme-web
+alwaysApply: false
+---
+
+# acme-web playbook
+
+Example playbook. Replace the content with your own team's rules.
+
+## Feature flags in the web app
+
+- Flags are read through the flag client, never from raw environment variables.
+- Each new flag needs an owner and a removal date in its description.
+- Remove a flag within two releases of full rollout.
+
+## Design tokens and theming
+
+- Use semantic tokens such as `color-surface-primary`, not raw hex values.
+- Dark theme is a token override. Do not add a second stylesheet.
+
+## Checkout page performance budget
+
+- Largest contentful paint under 2.5 seconds on a mid-range phone over a 4G profile.
+- Checkout bundle must stay under 180 KB gzipped. The build fails above that limit.
+- Lazy-load the payment widget after the first paint.
+
+## Browser support
+
+- Support the last two versions of evergreen browsers and iOS Safari 16 and newer.
+- Do not ship polyfills for features outside that list.

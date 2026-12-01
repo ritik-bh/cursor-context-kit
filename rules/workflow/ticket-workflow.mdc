@@ -1,0 +1,43 @@
+---
+description: "Ticket-driven AI development workflow: intake and stop, plan, implement on a branch, review, test, then capture context for the next ticket. Use when the user gives a ticket key, a ticket link, or asks to plan or implement a ticket."
+alwaysApply: false
+---
+
+# Ticket workflow
+
+Tracker: __TRACKER__. Ticket keys look like `ABC-1234`.
+
+## Intake: load the ticket, then stop
+
+When the message is only a ticket key or link, with no instruction to plan or change code:
+
+1. Read the ticket. If the tracker is not reachable, ask the user to paste the ticket text.
+2. Summarise the goal in one or two sentences, and list the open questions.
+3. Recommend a model for the plan step (see the model guide).
+4. Ask for the branch name. Offer the ticket key as the default.
+5. Stop and wait. Do not plan, edit files, or run tests at intake.
+
+## Plan: investigate, then write the plan
+
+1. Use the branch name the user gave. If it is missing, ask first.
+2. Read the target repo and the services it depends on. Answer the open questions from evidence.
+3. Ask the user only when the answer changes the approach and the code cannot settle it.
+4. The plan lists the files to change, the approach and the rejected alternatives, the risks, and how to verify.
+5. The plan starts with a branch step and ends with a commit step.
+
+## Implement: one branch, one commit, no push
+
+- Create the branch from an up-to-date `main`: `git fetch origin && git switch -c <branch> origin/main`.
+- Make the change. Stage only the files the task touched.
+- Commit with the subject `<TICKET-KEY>: <imperative summary>`. Committing on a ticket branch is pre-approved. Pushing is not.
+- Never push, open a pull request, force-push, or rewrite pushed history. Print the push command for the user instead.
+
+## Review and test
+
+- After the user pushes, read the review comments and the CI results. Fix each one as a new commit on the same branch.
+- For testing, give a numbered plan per environment: exact commands, expected results, and rollback. Run only local or read-only checks yourself.
+
+## Capture, then reuse
+
+- When the user says the task is done (testing is optional), suggest `/ctx-context Capture context` in the same chat. It saves what the task taught into the repo's playbook.
+- For the next ticket on the same repo, suggest a new chat on a cheap model with `/ctx-context <task> --repo <repo>`. The skill returns the playbook sections and recommends a model for the work.

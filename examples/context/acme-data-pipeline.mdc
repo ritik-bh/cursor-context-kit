@@ -1,0 +1,33 @@
+---
+description: "Playbook for the acme-data-pipeline: nightly ingestion, events table schema changes, backfills, and PII masking in exports. Use when changing ingestion, schemas, or exports."
+repo: acme-data-pipeline
+alwaysApply: false
+---
+
+# acme-data-pipeline playbook
+
+Example playbook. Replace the content with your own team's rules.
+
+## Nightly ingestion schedule
+
+- The ingestion job runs at 01:30 UTC and must finish before 05:00 UTC.
+- A late run pages the data on-call only after two consecutive misses.
+- Re-running the job for a single day is safe. It overwrites that partition only.
+
+## Schema changes for the events table
+
+- Add new columns as nullable. Backfill them in a separate job, never in the migration.
+- Changing a column type needs a new table and a view that keeps the old name working.
+- Notify downstream consumers two days before any breaking change.
+
+## Backfill procedure
+
+- Backfill one month at a time, oldest first.
+- Run the backfill in a staging workspace before production.
+- Record the start and end dates and the row counts in the ticket.
+
+## PII masking in exports
+
+- Hash email addresses with the salted hash function before any export leaves the account.
+- Drop free-text fields from exports unless the export has an approved purpose.
+- Exports older than 30 days are deleted by the lifecycle rule. Do not extend it.

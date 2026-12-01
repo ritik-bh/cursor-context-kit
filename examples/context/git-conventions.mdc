@@ -1,0 +1,25 @@
+---
+description: "Shared git conventions for every example repository: branch names, commit messages, and the pull request checklist. Use when creating a branch, committing, or opening a pull request."
+alwaysApply: false
+---
+
+# Git conventions
+
+Example playbook shared by every repository. Replace the content with your own team's rules.
+
+## Branch names
+
+- Start from an up-to-date `main`.
+- Use `<ticket-key>-short-summary`, for example `ABC-1234-retry-webhooks`. Use lowercase and hyphens.
+
+## Commit messages
+
+- Start with the ticket key, then an imperative summary: `ABC-1234: Add webhook retry limit`.
+- Keep the subject under 72 characters. Put the reasoning in the body.
+
+## Pull request checklist
+
+- The description says what changed and why, in plain text.
+- Tests cover the new behaviour and the failure path.
+- No secrets, tokens, or personal data in the diff or the test fixtures.
+- Never force-push to a branch someone else has pushed to.

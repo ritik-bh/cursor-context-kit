@@ -1,0 +1,31 @@
+---
+description: "Playbook for the acme-infra Terraform repository: state layout, network egress allowlist, secrets rotation, and cost tags for new accounts. Use when changing infrastructure code."
+repo: acme-infra
+alwaysApply: false
+---
+
+# acme-infra playbook
+
+Example playbook. Replace the content with your own team's rules.
+
+## Terraform state layout
+
+- One state file per environment and per stack. Never share a state file between environments.
+- Run `plan` in CI and attach the output to the pull request before any `apply`.
+- State locking is on. If a lock is stuck, check the running jobs before you force-unlock.
+
+## Network egress allowlist
+
+- Outbound traffic is denied by default. Add a destination to the allowlist with a pull request.
+- Each allowlist entry needs a named owner and a reason in the file comment.
+- Do not allow wildcard domains.
+
+## Secrets rotation
+
+- Rotate service credentials every 90 days. The rotation job updates the secret store, not the code.
+- Applications read secrets at start-up. Restart the service after a rotation.
+
+## Cost tags for new accounts
+
+- Every resource needs the tags `cost-centre`, `owner`, and `environment`.
+- Accounts without the tags are blocked from creating new resources by the tagging policy.

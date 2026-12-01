@@ -1,0 +1,13 @@
+---
+description: "Save what a finished task taught into the repo's playbook in the user's context folder: lessons, review findings, and test results. Use when the user says Capture context."
+alwaysApply: false
+---
+
+# Context capture
+
+Capture runs when the developer decides a task is fully complete. Testing is optional.
+
+- If the user typed `/ctx-context Capture context`, the skill already has the steps. Follow its Capture section.
+- If the user only said "Capture context", read `~/.cursor/skills/ctx-context/SKILL.md` and follow its Capture section.
+
+The steps live in the skill, so capture works the same with or without this rule pack.

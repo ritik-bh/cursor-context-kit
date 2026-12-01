@@ -1,0 +1,24 @@
+---
+description: "Shared code review rules: review turnaround, when a security review is required, and how to resolve blocking comments. Use when reviewing code or requesting review."
+alwaysApply: false
+---
+
+# Code review
+
+Example playbook shared by every repository. Replace the content with your own team's rules.
+
+## Review turnaround
+
+- Reviewers reply within one working day. Mark a pull request as blocked if you need longer.
+- Keep pull requests under 400 changed lines where you can. Split larger changes.
+
+## When a security review is required
+
+- Any change to authentication, authorisation, or payment handling needs a security reviewer.
+- Any new third-party dependency needs a security reviewer and a license check.
+- Any change that adds a new external network destination needs a security reviewer.
+
+## Resolving blocking comments
+
+- Fix the issue or explain in a reply why it does not apply. Do not resolve a thread without a reply.
+- Re-request review after you push a fix, rather than waiting for the reviewer to notice.

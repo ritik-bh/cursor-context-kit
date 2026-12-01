@@ -1,0 +1,152 @@
+# Each query must put the expected section within max_rank (default 3) among the
+# blocks that ctx packs. reject_file must not appear in the top max_rank.
+# The corpus is examples/context. Queries use task wording a developer would type.
+
+- id: payments-retry
+  task: add a retry for card processor timeouts
+  repo: acme-api
+  file: acme-api.mdc
+  expect_any:
+    - Payments retry policy
+  reject_file: acme-web.mdc
+
+- id: staging-deploy
+  task: deploy acme-api to staging and roll back if the smoke tests fail
+  repo: acme-api
+  file: acme-api.mdc
+  expect_any:
+    - Deploying to staging
+  reject_file: acme-infra.mdc
+
+- id: rate-limit
+  task: return the right response when a partner exceeds its request quota
+  repo: acme-api
+  file: acme-api.mdc
+  expect_any:
+    - Rate limits and quotas
+
+- id: db-rename
+  task: rename a database column without breaking the running release
+  repo: acme-api
+  file: acme-api.mdc
+  expect_any:
+    - Database migrations
+
+- id: webhook-signature
+  task: verify the signature on incoming webhooks
+  repo: acme-api
+  file: acme-api.mdc
+  expect_any:
+    - Webhook signing
+
+- id: feature-flag
+  task: add a feature flag for the new cart widget
+  repo: acme-web
+  file: acme-web.mdc
+  expect_any:
+    - Feature flags in the web app
+
+- id: checkout-speed
+  task: keep the checkout page fast on slow phones
+  repo: acme-web
+  file: acme-web.mdc
+  expect_any:
+    - Checkout page performance budget
+
+- id: dark-theme-colour
+  task: change the button colour so it works in dark mode
+  repo: acme-web
+  file: acme-web.mdc
+  expect_any:
+    - Design tokens and theming
+
+- id: ingestion-deadline
+  task: why did last night's ingestion run miss its deadline
+  repo: acme-data-pipeline
+  file: acme-data-pipeline.mdc
+  expect_any:
+    - Nightly ingestion schedule
+
+- id: backfill-month
+  task: backfill a missing month of events
+  repo: acme-data-pipeline
+  file: acme-data-pipeline.mdc
+  expect_any:
+    - Backfill procedure
+
+- id: export-pii
+  task: export user emails for the finance team
+  repo: acme-data-pipeline
+  file: acme-data-pipeline.mdc
+  expect_any:
+    - PII masking in exports
+
+- id: terraform-state
+  task: where does the terraform state for an environment live
+  repo: acme-infra
+  file: acme-infra.mdc
+  expect_any:
+    - Terraform state layout
+
+- id: egress-domain
+  task: allow our service to call a new external API domain
+  repo: acme-infra
+  file: acme-infra.mdc
+  expect_any:
+    - Network egress allowlist
+
+- id: resource-tags
+  task: which tags must new cloud resources carry
+  repo: acme-infra
+  file: acme-infra.mdc
+  expect_any:
+    - Cost tags for new accounts
+
+- id: token-lifetime
+  task: how long do access tokens last
+  repo: acme-auth
+  file: acme-auth.mdc
+  expect_any:
+    - Token lifetimes
+
+- id: new-scope
+  task: add a new OAuth scope for a partner
+  repo: acme-auth
+  file: acme-auth.mdc
+  expect_any:
+    - Adding an OAuth scope
+
+- id: branch-name
+  task: create a branch for ticket ABC-1234
+  file: git-conventions.mdc
+  expect_any:
+    - Branch names
+
+- id: commit-message
+  task: write the commit message for my change
+  file: git-conventions.mdc
+  expect_any:
+    - Commit messages
+
+- id: new-dependency-review
+  task: do I need a security review for a new dependency
+  file: code-review.mdc
+  expect_any:
+    - When a security review is required
+
+- id: structured-severity
+  task: how urgent is a checkout outage
+  file: incident-response.mdc
+  lex: severity SEV1 checkout
+  vec: classify how urgent a production problem is
+  expect_any:
+    - Severity levels
+
+- id: structured-retry-check
+  task: I changed the retry code and need to know it is safe to ship
+  repo: acme-api
+  file: acme-api.mdc
+  lex: payments retry idempotency
+  vec: how the card processor retries are meant to behave
+  expect_any:
+    - Payments retry policy

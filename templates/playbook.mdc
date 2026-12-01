@@ -1,0 +1,22 @@
+---
+description: "One sentence on what this playbook covers and when to use it. Name the repo, the tools, and the tasks."
+repo: your-repo-name
+alwaysApply: false
+---
+
+# your-repo-name playbook
+
+Short purpose line. Say who owns this playbook and when it was last reviewed.
+
+## One topic per heading
+
+- Put one rule per bullet. Write rules as instructions: "Do X", "Never Y".
+- Use the words a developer would type when they search, in the heading or the first line.
+- Add a date to a heading when a rule changes, for example `## Deploys, revised 2026-03-02`.
+  The newest date wins in search, so a superseded section drops down the results.
+
+## Keep sections short
+
+- Aim for 150 to 400 words per heading. A search result is capped at a token budget, so a very long
+  section can be cut.
+- Do not paste secrets, tokens, account ids, or personal data into a playbook.

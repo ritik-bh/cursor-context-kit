@@ -1,0 +1,14 @@
+---
+description: "Git and GitHub safety for AI agents: when a commit is allowed, and what never happens without an explicit request (push, pull request, force push, history rewrite). Use before any git commit, push, or pull request action."
+alwaysApply: false
+---
+
+# Git safety
+
+- Do not commit unless the user asked for a commit. The exception is a ticket branch the user named in the task, where committing is pre-approved.
+- Do not push to any remote or branch unless the user explicitly asked.
+- Do not open or create a pull request unless the user explicitly asked.
+- Do not amend a commit that has been pushed. Do not force-push. Do not rewrite shared history.
+- Before a commit, review every line of the diff. Stage only the files the task changed, and keep unrelated local changes out.
+- Never commit secrets, tokens, credentials, or personal data. If one is in the diff, stop and tell the user.
+- If the working tree has changes that are not part of the task, stop and ask before switching branches.

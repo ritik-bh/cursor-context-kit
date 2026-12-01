@@ -1,0 +1,36 @@
+---
+description: "Which AI model tier to use for which task, to keep AI development cost low without losing quality. Use when choosing or switching models, or when a new developer asks how to use models efficiently."
+alwaysApply: false
+---
+
+# Model guide
+
+Cost follows the model tier and how much context each request carries. Pick the cheapest tier that can do the next step well, and escalate one step at a time.
+
+## Tiers
+
+| Tier | Use for | Examples of tasks |
+|---|---|---|
+| Cheap (Composer, Haiku-class, Gemini Flash-class) | Intake, search, fetching context, summaries, simple edits, tests, docs | Run `/ctx-context`, summarise a ticket, rename a variable, write a test for a pure function |
+| Mid (Sonnet-class, Gemini Pro-class) | Several files, moderate ambiguity, code reading to settle a question | Change a feature across three files, plan an implementation |
+| Top (Opus-class) | Unclear design, cross-system contracts, hard debugging, production or security risk | Design a new service boundary, track a race condition, review an auth change |
+
+Check current model names and prices on [Cursor's pricing page](https://cursor.com/pricing). Prices change, so this guide does not list them.
+
+## Rules of thumb
+
+- Start cheap. Move up a tier only when the cheap model fails the same step twice.
+- Once a plan is settled, implement on a tier below the planning tier.
+- Fetch context with a cheap model, then switch to the model that does the work. The fetched sections stay in the chat.
+- Start a new chat for an unrelated task. A long chat re-sends its history on every turn.
+- Do not turn on the highest reasoning effort "just in case". It costs more tokens on every call.
+- Put the task in one clear message. Vague prompts cause retries, and each retry pays for the whole context again.
+
+## First task, then every related task
+
+- First task on a project: work as usual, on the tier the task needs. When it is fully done (testing is optional), run `/ctx-context Capture context` in that chat.
+- From the second related task on: start a new chat on a cheap model and run `/ctx-context <task> --repo <repo>`. The skill fetches the playbook sections and recommends a tier. Switch to it for the work.
+
+## Switching contexts in one chat
+
+Use `/ctx-context` with a new task to bring in the playbook sections for that task. This narrows what the agent focuses on, but earlier fetches stay in the chat history, so start a new chat when the old context no longer matters.

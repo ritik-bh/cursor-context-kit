@@ -1,0 +1,16 @@
+---
+description: "Context is fetched only when the user invokes /ctx-context, and saved with /ctx-context Capture context. Do not search the local context index on your own; use the latest fetch in this chat otherwise."
+alwaysApply: true
+---
+
+# Local context index
+
+Context is fetched only when the user invokes `/ctx-context`, which runs the `ctx-context` skill. Do not run `__CTX_LAUNCHER__ query` or `__CTX_LAUNCHER__ section` on your own.
+
+- **Invoked.** Run `__CTX_LAUNCHER__ query` fresh every time, as the skill describes, even if it ran earlier in this chat. Use the cited sections it prints.
+- **Not invoked.** Do not run `__CTX_LAUNCHER__ query` or `__CTX_LAUNCHER__ section`. Use the most recent fetch in this chat, if there is one. If the task seems to need playbook rules that were not fetched, say so and suggest `/ctx-context <task> --repo <repo>`.
+- **Mapped repo.** `context-map.mdc` lists the repos that have playbooks. If the task names one of them and `/ctx-context` has not run in this chat, do not search. End your first reply in the chat with a line such as `Context available: /ctx-context <task> --repo <repo>`.
+- **Capture.** `/ctx-context Capture context` saves what a finished task taught into the repo's playbook, following the skill's Capture steps. When the task in this chat looks finished, remind the user once: `When you are happy the task is done, run /ctx-context Capture context to save what it taught.`
+- **Exceptions**, only when the user asks for them or the skill's Capture steps call for them: `__CTX_LAUNCHER__ reindex`, `__CTX_LAUNCHER__ doctor`, `__CTX_LAUNCHER__ stats`, and `__CTX_LAUNCHER__ map`.
+
+When you run the command, run it as a standalone command: single-quote every argument, keep `'`, `$`, backticks, `;`, `|` and `&` out of the text, and never chain it with other commands. The command reads and writes the user's home folder, so run it with full permissions if the sandbox blocks it.

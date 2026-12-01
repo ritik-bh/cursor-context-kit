@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cursor-context-kit"
+version = "0.1.0"
+description = "Local, offline context search for Cursor rules and agent skills. Cut token use and AI cost without an MCP server."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12,<3.13"
+keywords = ["cursor", "cursor-rules", "agent-skills", "rag", "hybrid-search", "bm25", "context-engineering", "token-optimization"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+]
+dependencies = [
+    "fastembed==0.9.1",
+    "sqlite-vec==0.1.9",
+    "tiktoken==0.14.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyyaml==6.0.3"]
+
+[project.scripts]
+ctx = "cursor_context_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
